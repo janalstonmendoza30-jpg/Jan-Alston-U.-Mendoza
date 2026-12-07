@@ -1,0 +1,1000 @@
+<!DOCTYPE html>﻿
+<html lang="en">﻿
+<head>﻿
+<meta charset="UTF-8">﻿
+<meta name="viewport" content="width=device-width, initial-scale=1.0">﻿
+<title>My E-Portfolio</title>﻿
+
+<style>﻿
+* {﻿
+    margin: 0;﻿
+    padding: 0;﻿
+    box-sizing: border-box;﻿
+    font-family: Arial, sans-serif;﻿
+}﻿
+
+body {﻿
+    background: #f3f5fa;﻿
+    color: #222;﻿
+    padding: 20px;﻿
+}﻿
+
+.container {﻿
+    max-width: 1100px;﻿
+    margin: auto;﻿
+}﻿
+
+header {﻿
+    background: #243b64;﻿
+    color: white;﻿
+    padding: 30px;﻿
+    border-radius: 15px;﻿
+    margin-bottom: 20px;﻿
+}﻿
+
+header h1 {﻿
+    margin-bottom: 8px;﻿
+}﻿
+
+nav {﻿
+    display: flex;﻿
+    flex-wrap: wrap;﻿
+    gap: 8px;﻿
+    margin-bottom: 20px;﻿
+}﻿
+
+button {﻿
+    padding: 12px 18px;﻿
+    border: none;﻿
+    border-radius: 7px;﻿
+    background: #243b64;﻿
+    color: white;﻿
+    cursor: pointer;﻿
+}﻿
+
+button:hover {﻿
+    background: #36568b;﻿
+}﻿
+
+.active {﻿
+    background: #5278b5;﻿
+}﻿
+
+.page {﻿
+    display: none;﻿
+}﻿
+
+.page.active {﻿
+    display: block;﻿
+}﻿
+
+.section {﻿
+    background: white;﻿
+    padding: 25px;﻿
+    border-radius: 12px;﻿
+    margin-bottom: 20px;﻿
+}﻿
+
+.section h2 {﻿
+    color: #243b64;﻿
+    margin-bottom: 18px;﻿
+}﻿
+
+.summary {﻿
+    display: grid;﻿
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));﻿
+    gap: 12px;﻿
+    margin-bottom: 20px;﻿
+}﻿
+
+.card {﻿
+    background: white;﻿
+    padding: 20px;﻿
+    border-radius: 12px;﻿
+}﻿
+
+.card h3 {﻿
+    color: #777;﻿
+    font-size: 14px;﻿
+    margin-bottom: 10px;﻿
+}﻿
+
+.card h2 {﻿
+    color: #243b64;﻿
+}﻿
+
+form {﻿
+    display: grid;﻿
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));﻿
+    gap: 12px;﻿
+}﻿
+
+input, select {﻿
+    width: 100%;﻿
+    padding: 12px;﻿
+    border: 1px solid #ddd;﻿
+    border-radius: 7px;﻿
+}﻿
+
+table {﻿
+    width: 100%;﻿
+    border-collapse: collapse;﻿
+    margin-top: 15px;﻿
+    min-width: 650px;﻿
+}﻿
+
+th, td {﻿
+    padding: 12px;﻿
+    text-align: left;﻿
+    border-bottom: 1px solid #eee;﻿
+}﻿
+
+th {﻿
+    background: #f3f5fa;﻿
+    color: #243b64;﻿
+}﻿
+
+.table-container {﻿
+    overflow-x: auto;﻿
+}﻿
+
+.delete {﻿
+    background: #dc4545;﻿
+}﻿
+
+.edit {﻿
+    background: #d18a24;﻿
+}﻿
+
+.result {﻿
+    background: #edf3ff;﻿
+    padding: 20px;﻿
+    border-radius: 10px;﻿
+    margin-top: 15px;﻿
+    line-height: 2;﻿
+}﻿
+
+.info {﻿
+    background: #f3f5fa;﻿
+    padding: 15px;﻿
+    border-radius: 8px;﻿
+    margin-bottom: 15px;﻿
+    line-height: 1.6;﻿
+}﻿
+
+.green {﻿
+    color: green;﻿
+}﻿
+
+.red {﻿
+    color: red;﻿
+}﻿
+
+@media(max-width:600px) {﻿
+    body {﻿
+        padding: 10px;﻿
+    }﻿
+
+    .section {﻿
+        padding: 15px;﻿
+    }﻿
+}﻿
+</style>﻿
+</head>﻿
+
+<body>﻿
+
+<div class="container">﻿
+
+<header>﻿
+    <h1>My E-Portfolio</h1>﻿
+    <p>Student Academic Performance Tracker</p>﻿
+    <p>Track your quizzes, activities, PETA, and grades.</p>﻿
+</header>﻿
+
+<nav>﻿
+    <button class="active" onclick="showPage('home',this)">Home</button>﻿
+    <button onclick="showPage('education',this)">Education</button>﻿
+    <button onclick="showPage('about',this)">About Me</button>﻿
+    <button onclick="showPage('grade',this)">Grade and Section</button>﻿
+    <button onclick="showPage('quizzes',this)">Quizzes</button>﻿
+    <button onclick="showPage('activities',this)">Activities</button>﻿
+    <button onclick="showPage('peta',this)">PETA</button>﻿
+</nav>﻿
+
+<!-- HOME -->﻿
+
+<div id="home" class="page active">﻿
+
+    <div class="summary">﻿
+
+        <div class="card">﻿
+            <h3>Total Records</h3>﻿
+            <h2 id="totalRecords">0</h2>﻿
+        </div>﻿
+
+        <div class="card">﻿
+            <h3>Quizzes</h3>﻿
+            <h2 id="quizCount">0</h2>﻿
+        </div>﻿
+
+        <div class="card">﻿
+            <h3>Activities</h3>﻿
+            <h2 id="activityCount">0</h2>﻿
+        </div>﻿
+
+        <div class="card">﻿
+            <h3>PETA</h3>﻿
+            <h2 id="petaCount">0</h2>﻿
+        </div>﻿
+
+    </div>﻿
+
+    <div class="section">﻿
+        <h2>Welcome to My E-Portfolio!</h2>﻿
+        <p>﻿
+            This website allows you to record your academic scores,﻿
+            monitor your academic progress, and calculate your﻿
+            quarterly grades using the DepEd grading system.﻿
+        </p>﻿
+    </div>﻿
+
+    <div class="section">﻿
+        <h2>My Academic Results</h2>﻿
+        <div id="homeResults">No grades calculated yet.</div>﻿
+    </div>﻿
+
+</div>﻿
+
+<!-- EDUCATION -->﻿
+
+<div id="education" class="page">﻿
+
+    <div class="section">﻿
+        <h2>Education</h2>﻿
+
+        <form id="educationForm">﻿
+            <input id="school" placeholder="School Name">﻿
+            <input id="schoolYear" placeholder="School Year">﻿
+            <input id="quarter" placeholder="Quarter">﻿
+            <button type="submit">Save Education</button>﻿
+        </form>﻿
+
+    </div>﻿
+
+</div>﻿
+
+<!-- ABOUT ME -->﻿
+
+<div id="about" class="page">﻿
+
+    <div class="section">﻿
+        <h2>About Me</h2>﻿
+
+        <form id="aboutForm">﻿
+            <input id="studentName" placeholder="Full Name">﻿
+            <input id="age" type="number" placeholder="Age">﻿
+            <input id="birthday" type="date">﻿
+            <button type="submit">Save Profile</button>﻿
+        </form>﻿
+
+        <div id="profileDisplay" class="result">﻿
+            No profile information saved.﻿
+        </div>﻿
+
+    </div>﻿
+
+</div>﻿
+
+<!-- GRADE AND SECTION -->﻿
+
+<div id="grade" class="page">﻿
+
+    <div class="section">﻿
+        <h2>Grade and Section</h2>﻿
+
+        <form id="gradeForm">﻿
+
+            <select id="gradeLevel">﻿
+                <option value="">Select Grade Level</option>﻿
+                <option>Grade 7</option>﻿
+                <option>Grade 8</option>﻿
+                <option>Grade 9</option>﻿
+                <option>Grade 10</option>﻿
+            </select>﻿
+
+            <input id="sectionName" placeholder="Section">﻿
+
+            <button type="submit">Save Information</button>﻿
+
+        </form>﻿
+
+        <div id="gradeDisplay" class="result"></div>﻿
+
+    </div>﻿
+
+</div>﻿
+
+<!-- QUIZZES -->﻿
+
+<div id="quizzes" class="page">﻿
+
+    <div class="section">﻿
+        <h2>Quizzes</h2>﻿
+        <div id="quizTable" class="table-container"></div>﻿
+    </div>﻿
+
+</div>﻿
+
+<!-- ACTIVITIES -->﻿
+
+<div id="activities" class="page">﻿
+
+    <div class="section">﻿
+        <h2>Activities</h2>﻿
+        <div id="activityTable" class="table-container"></div>﻿
+    </div>﻿
+
+</div>﻿
+
+<!-- PETA -->﻿
+
+<div id="peta" class="page">﻿
+
+    <div class="section">﻿
+        <h2>Performance Tasks (PETA)</h2>﻿
+        <div id="petaTable" class="table-container"></div>﻿
+    </div>﻿
+
+</div>﻿
+
+<!-- ADD SCORES -->﻿
+
+<div class="section">﻿
+
+    <h2>Add Previous Scores</h2>﻿
+
+    <form id="scoreForm">﻿
+
+        <input id="subject" placeholder="Subject" required>﻿
+
+        <input id="name" placeholder="Activity / Quiz Name" required>﻿
+
+        <select id="category" required>﻿
+            <option value="">Select Category</option>﻿
+            <option value="Quiz">Quiz</option>﻿
+            <option value="Written Activity">Written Activity</option>﻿
+            <option value="Performance Activity">Performance Activity</option>﻿
+            <option value="PETA">PETA</option>﻿
+            <option value="Quarterly Exam">Quarterly Exam</option>﻿
+        </select>﻿
+
+        <input id="score" type="number"﻿
+        placeholder="Your Score" min="0" step="any" required>﻿
+
+        <input id="total" type="number"﻿
+        placeholder="Total Points" min="0.01" step="any" required>﻿
+
+        <button type="submit" id="submitBtn">Add Score</button>﻿
+
+    </form>﻿
+
+</div>﻿
+
+<!-- ACADEMIC RECORDS -->﻿
+
+<div class="section">﻿
+
+    <h2>My Academic Records</h2>﻿
+
+    <div class="table-container">﻿
+
+        <table>﻿
+            <thead>﻿
+                <tr>﻿
+                    <th>Subject</th>﻿
+                    <th>Name</th>﻿
+                    <th>Category</th>﻿
+                    <th>Score</th>﻿
+                    <th>Total</th>﻿
+                    <th>Percentage</th>﻿
+                    <th>Action</th>﻿
+                </tr>﻿
+            </thead>﻿
+
+            <tbody id="scoreTable"></tbody>﻿
+
+        </table>﻿
+
+    </div>﻿
+
+</div>﻿
+
+<!-- VERIFICATION -->﻿
+
+<div class="section">﻿
+
+    <h2>Score Completion and Verification</h2>﻿
+
+    <div class="info">﻿
+        Make sure you have entered all your scores before﻿
+        calculating your quarterly grade.﻿
+    </div>﻿
+
+    <button onclick="checkCompletion()">Check My Scores</button>﻿
+
+    <div id="completionResult" class="result">﻿
+        Scores have not been confirmed.﻿
+    </div>﻿
+
+    <br>﻿
+
+    <label>﻿
+        <input type="checkbox" id="verified" style="width:auto">﻿
+        I confirm that all the scores I entered are accurate.﻿
+    </label>﻿
+
+    <br><br>﻿
+
+    <label>Upload pictures of your checked papers:</label>﻿
+
+    <input type="file" id="evidence" accept="image/*,.pdf" multiple>﻿
+
+    <br><br>﻿
+
+    <button onclick="verifyScores()">Submit Verification</button>﻿
+
+    <div id="verificationResult" class="result">﻿
+        Verification pending.﻿
+    </div>﻿
+
+</div>﻿
+
+<!-- GRADE COMPUTATION -->﻿
+
+<div class="section">﻿
+
+    <h2>DepEd Quarterly Grade Computation</h2>﻿
+
+    <div class="info">﻿
+        Select the appropriate learning area to apply﻿
+        the corresponding grading weights.﻿
+    </div>﻿
+
+    <select id="learningArea">﻿
+        <option value="">Select Learning Area</option>﻿
+        <option value="language">English / Filipino / AP / EsP</option>﻿
+        <option value="science">Science / Mathematics</option>﻿
+        <option value="mapeh">MAPEH / EPP / TLE</option>﻿
+    </select>﻿
+
+    <br><br>﻿
+
+    <input id="computeSubject" placeholder="Enter Subject Name">﻿
+
+    <br><br>﻿
+
+    <button onclick="calculateGrade()">Calculate My Grade</button>﻿
+
+    <div id="gradeResult" class="result">﻿
+        Your quarterly grade will appear here.﻿
+    </div>﻿
+
+</div>﻿
+
+</div>﻿
+
+<script>﻿
+
+let records = JSON.parse(localStorage.getItem("scores")) || [];﻿
+let editIndex = -1;﻿
+let completed = false;﻿
+let verified = false;﻿
+
+let profile = JSON.parse(localStorage.getItem("profile")) || {};﻿
+let education = JSON.parse(localStorage.getItem("education")) || {};﻿
+let gradeInfo = JSON.parse(localStorage.getItem("gradeInfo")) || {};﻿
+
+function showPage(page, button) {﻿
+
+    document.querySelectorAll(".page").forEach(p => {﻿
+        p.classList.remove("active");﻿
+    });﻿
+
+    document.getElementById(page).classList.add("active");﻿
+
+    document.querySelectorAll("nav button").forEach(b => {﻿
+        b.classList.remove("active");﻿
+    });﻿
+
+    button.classList.add("active");﻿
+}﻿
+
+function escapeHTML(value) {﻿
+    return String(value).replace(/[&<>"']/g, char => ({﻿
+        "&": "&amp;",﻿
+        "<": "&lt;",﻿
+        ">": "&gt;",﻿
+        '"': "&quot;",﻿
+        "'": "&#39;"﻿
+    })[char]);﻿
+}﻿
+
+function saveRecords() {﻿
+    localStorage.setItem("scores", JSON.stringify(records));﻿
+}﻿
+
+function getComponent(category) {﻿
+
+    if (category === "Quiz" || category === "Written Activity") {﻿
+        return "WW";﻿
+    }﻿
+
+    if (category === "Performance Activity" || category === "PETA") {﻿
+        return "PT";﻿
+    }﻿
+
+    if (category === "Quarterly Exam") {﻿
+        return "QA";﻿
+    }﻿
+}﻿
+
+// ADD SCORES﻿
+
+document.getElementById("scoreForm").addEventListener("submit", function(e) {﻿
+
+    e.preventDefault();﻿
+
+    let subject = document.getElementById("subject").value.trim();﻿
+    let name = document.getElementById("name").value.trim();﻿
+    let category = document.getElementById("category").value;﻿
+
+    let score = Number(document.getElementById("score").value);﻿
+    let total = Number(document.getElementById("total").value);﻿
+
+    if (!subject || !name || !category ||﻿
+        !Number.isFinite(score) || !Number.isFinite(total) ||﻿
+        total <= 0 || score < 0 || score > total) {﻿
+
+        alert("Please enter valid scores.");﻿
+        return;﻿
+    }﻿
+
+    let record = {subject, name, category, score, total};﻿
+
+    if (editIndex === -1) {﻿
+        records.push(record);﻿
+    } else {﻿
+        records[editIndex] = record;﻿
+        editIndex = -1;﻿
+        document.getElementById("submitBtn").textContent = "Add Score";﻿
+    }﻿
+
+    completed = false;﻿
+    verified = false;﻿
+
+    document.getElementById("verified").checked = false;﻿
+
+    saveRecords();﻿
+    renderRecords();﻿
+
+    this.reset();﻿
+
+});﻿
+
+// DISPLAY RECORDS﻿
+
+function renderRecords() {﻿
+
+    let table = document.getElementById("scoreTable");﻿
+
+    table.innerHTML = "";﻿
+
+    records.forEach((item, index) => {﻿
+
+        let percentage = item.score / item.total * 100;﻿
+
+        table.innerHTML += `﻿
+        <tr>﻿
+            <td>${escapeHTML(item.subject)}</td>﻿
+            <td>${escapeHTML(item.name)}</td>﻿
+            <td>${escapeHTML(item.category)}</td>﻿
+            <td>${item.score}</td>﻿
+            <td>${item.total}</td>﻿
+            <td>${percentage.toFixed(2)}%</td>﻿
+            <td>﻿
+                <button class="edit" onclick="editRecord(${index})">Edit</button>﻿
+                <button class="delete" onclick="deleteRecord(${index})">Delete</button>﻿
+            </td>﻿
+        </tr>`;﻿
+    });﻿
+
+    if (records.length === 0) {﻿
+        table.innerHTML = "<tr><td colspan='7'>No records yet.</td></tr>";﻿
+    }﻿
+
+    updateDashboard();﻿
+    renderCategoryTables();﻿
+}﻿
+
+// EDIT SCORES﻿
+
+function editRecord(index) {﻿
+
+    let item = records[index];﻿
+
+    document.getElementById("subject").value = item.subject;﻿
+    document.getElementById("name").value = item.name;﻿
+    document.getElementById("category").value = item.category;﻿
+    document.getElementById("score").value = item.score;﻿
+    document.getElementById("total").value = item.total;﻿
+
+    editIndex = index;﻿
+
+    document.getElementById("submitBtn").textContent = "Update Score";﻿
+
+    window.scrollTo({top: 0, behavior: "smooth"});﻿
+}﻿
+
+// DELETE SCORES﻿
+
+function deleteRecord(index) {﻿
+
+    if (confirm("Delete this record?")) {﻿
+
+        records.splice(index, 1);﻿
+
+        completed = false;﻿
+        verified = false;﻿
+
+        document.getElementById("verified").checked = false;﻿
+
+        saveRecords();﻿
+        renderRecords();﻿
+    }﻿
+}﻿
+
+// DASHBOARD﻿
+
+function updateDashboard() {﻿
+
+    document.getElementById("totalRecords").textContent = records.length;﻿
+
+    document.getElementById("quizCount").textContent =﻿
+        records.filter(r => r.category === "Quiz").length;﻿
+
+    document.getElementById("activityCount").textContent =﻿
+        records.filter(r =>﻿
+            r.category === "Written Activity" ||﻿
+            r.category === "Performance Activity"﻿
+        ).length;﻿
+
+    document.getElementById("petaCount").textContent =﻿
+        records.filter(r => r.category === "PETA").length;﻿
+}﻿
+
+// CATEGORY TABLES﻿
+
+function renderCategoryTables() {﻿
+
+    let categories = [﻿
+        ["Quiz", "quizTable"],﻿
+        ["Activity", "activityTable"],﻿
+        ["PETA", "petaTable"]﻿
+    ];﻿
+
+    categories.forEach(([category, id]) => {﻿
+
+        let filtered = records.filter(r => {﻿
+
+            if (category === "Quiz") return r.category === "Quiz";﻿
+
+            if (category === "Activity") {﻿
+                return r.category === "Written Activity" ||﻿
+                       r.category === "Performance Activity";﻿
+            }﻿
+
+            return r.category === "PETA";﻿
+        });﻿
+
+        let html = `﻿
+        <table>﻿
+        <tr>﻿
+            <th>Subject</th>﻿
+            <th>Name</th>﻿
+            <th>Score</th>﻿
+            <th>Total</th>﻿
+        </tr>`;﻿
+
+        filtered.forEach(item => {﻿
+            html += `﻿
+            <tr>﻿
+                <td>${escapeHTML(item.subject)}</td>﻿
+                <td>${escapeHTML(item.name)}</td>﻿
+                <td>${item.score}</td>﻿
+                <td>${item.total}</td>﻿
+            </tr>`;﻿
+        });﻿
+
+        if (filtered.length === 0) {﻿
+            html += "<tr><td colspan='4'>No records available.</td></tr>";﻿
+        }﻿
+
+        html += "</table>";﻿
+
+        document.getElementById(id).innerHTML = html;﻿
+    });﻿
+}﻿
+
+// COMPLETION CHECK﻿
+
+function checkCompletion() {﻿
+
+    if (records.length === 0) {﻿
+        alert("Please add your scores first.");﻿
+        return;﻿
+    }﻿
+
+    let quiz = confirm("Have you entered ALL your quizzes?");﻿
+    let activities = confirm("Have you entered ALL your activities?");﻿
+    let peta = confirm("Have you entered ALL your PETA scores?");﻿
+    let exam = confirm("Have you entered your quarterly examination score?");﻿
+
+    completed = quiz && activities && peta && exam;﻿
+
+    verified = false;﻿
+    document.getElementById("verified").checked = false;﻿
+
+    document.getElementById("completionResult").innerHTML = completed﻿
+        ? "<span class='green'>All categories confirmed complete!</span>"﻿
+        : "<span class='red'>Please complete your missing scores.</span>";﻿
+}﻿
+
+// UPLOAD PAPERS﻿
+
+document.getElementById("evidence").addEventListener("change", function() {﻿
+
+    document.getElementById("verificationResult").textContent =﻿
+        this.files.length + " file(s) selected. Files are not uploaded to a teacher.";﻿
+
+});﻿
+
+// VERIFY SCORES﻿
+
+function verifyScores() {﻿
+
+    if (!completed) {﻿
+        alert("Please complete the score confirmation first.");﻿
+        return;﻿
+    }﻿
+
+    if (!document.getElementById("verified").checked) {﻿
+        alert("Please confirm your scores.");﻿
+        return;﻿
+    }﻿
+
+    verified = true;﻿
+
+    document.getElementById("verificationResult").innerHTML =﻿
+        "<span class='green'>Scores successfully confirmed by the student!</span>";﻿
+}﻿
+
+// DEPED TRANSMUTATION﻿
+
+function transmuteGrade(grade) {﻿
+
+    if (grade >= 100) return 100;﻿
+
+    if (grade >= 60) {﻿
+        return Math.min(99, Math.floor((grade - 60) / 1.6) + 75);﻿
+    }﻿
+
+    return Math.floor(grade / 4) + 60;﻿
+}﻿
+
+// GRADE COMPUTATION﻿
+
+function calculateGrade() {﻿
+
+    if (!completed || !verified) {﻿
+        alert("Please complete and verify your scores first.");﻿
+        return;﻿
+    }﻿
+
+    let area = document.getElementById("learningArea").value;﻿
+    let subject = document.getElementById("computeSubject").value.trim();﻿
+
+    if (!area || !subject) {﻿
+        alert("Select your learning area and enter your subject.");﻿
+        return;﻿
+    }﻿
+
+    let subjectRecords = records.filter(r =>﻿
+        r.subject.toLowerCase() === subject.toLowerCase()﻿
+    );﻿
+
+    if (subjectRecords.length === 0) {﻿
+        alert("No records found for this subject.");﻿
+        return;﻿
+    }﻿
+
+    let weights = {﻿
+        language: {WW: 30, PT: 50, QA: 20},﻿
+        science: {WW: 40, PT: 40, QA: 20},﻿
+        mapeh: {WW: 20, PT: 60, QA: 20}﻿
+    };﻿
+
+    let components = {﻿
+        WW: {score: 0, total: 0},﻿
+        PT: {score: 0, total: 0},﻿
+        QA: {score: 0, total: 0}﻿
+    };﻿
+
+    subjectRecords.forEach(item => {﻿
+
+        let component = getComponent(item.category);﻿
+
+        components[component].score += item.score;﻿
+        components[component].total += item.total;﻿
+
+    });﻿
+
+    let initialGrade = 0;﻿
+    let details = "";﻿
+
+    let names = {﻿
+        WW: "Written Work",﻿
+        PT: "Performance Tasks",﻿
+        QA: "Quarterly Assessment"﻿
+    };﻿
+
+    for (let key in components) {﻿
+
+        let item = components[key];﻿
+
+        if (item.total === 0) {﻿
+            alert("Missing " + names[key] + " scores.");﻿
+            return;﻿
+        }﻿
+
+        let percentage = item.score / item.total * 100;﻿
+
+        let weighted = percentage * weights[area][key] / 100;﻿
+
+        initialGrade += weighted;﻿
+
+        details += `﻿
+        <p>﻿
+            <b>${names[key]}</b><br>﻿
+            Score: ${item.score}/${item.total}<br>﻿
+            Percentage: ${percentage.toFixed(2)}%<br>﻿
+            Weight: ${weights[area][key]}%<br>﻿
+            Weighted Score: ${weighted.toFixed(2)}﻿
+        </p>﻿
+        <hr>`;﻿
+    }﻿
+
+    let finalGrade = transmuteGrade(initialGrade);﻿
+
+    document.getElementById("gradeResult").innerHTML = `﻿
+
+        <h2>Quarterly Grade Results</h2>﻿
+
+        <b>Subject:</b> ${escapeHTML(subject)}﻿
+
+        ${details}﻿
+
+        <h3>Initial Grade: ${initialGrade.toFixed(2)}</h3>﻿
+
+        <h2>Quarterly Grade: ${finalGrade}</h2>﻿
+
+        <b>Status:</b> ${finalGrade >= 75 ? "PASSED" : "FAILED"}﻿
+
+        <p>Based on the DepEd grading framework.</p>﻿
+    `;﻿
+
+    document.getElementById("homeResults").innerHTML =﻿
+        `<h2>${escapeHTML(subject)}: ${finalGrade}</h2>﻿
+         Initial Grade: ${initialGrade.toFixed(2)}`;﻿
+}﻿
+
+// PROFILE﻿
+
+document.getElementById("aboutForm").addEventListener("submit", function(e) {﻿
+
+    e.preventDefault();﻿
+
+    profile = {﻿
+        name: document.getElementById("studentName").value,﻿
+        age: document.getElementById("age").value,﻿
+        birthday: document.getElementById("birthday").value﻿
+    };﻿
+
+    localStorage.setItem("profile", JSON.stringify(profile));﻿
+
+    displayProfile();﻿
+
+});﻿
+
+function displayProfile() {﻿
+
+    document.getElementById("profileDisplay").innerHTML = `﻿
+        <b>Name:</b> ${escapeHTML(profile.name || "")}<br>﻿
+        <b>Age:</b> ${escapeHTML(profile.age || "")}<br>﻿
+        <b>Birthday:</b> ${escapeHTML(profile.birthday || "")}﻿
+    `;﻿
+}﻿
+
+// EDUCATION﻿
+
+document.getElementById("educationForm").addEventListener("submit", function(e) {﻿
+
+    e.preventDefault();﻿
+
+    education = {﻿
+        school: document.getElementById("school").value,﻿
+        year: document.getElementById("schoolYear").value,﻿
+        quarter: document.getElementById("quarter").value﻿
+    };﻿
+
+    localStorage.setItem("education", JSON.stringify(education));﻿
+
+    alert("Education information saved!");﻿
+
+});﻿
+
+// GRADE AND SECTION﻿
+
+document.getElementById("gradeForm").addEventListener("submit", function(e) {﻿
+
+    e.preventDefault();﻿
+
+    gradeInfo = {﻿
+        level: document.getElementById("gradeLevel").value,﻿
+        section: document.getElementById("sectionName").value﻿
+    };﻿
+
+    localStorage.setItem("gradeInfo", JSON.stringify(gradeInfo));﻿
+
+    document.getElementById("gradeDisplay").innerHTML = `﻿
+        <b>Grade:</b> ${escapeHTML(gradeInfo.level)}<br>﻿
+        <b>Section:</b> ${escapeHTML(gradeInfo.section)}﻿
+    `;﻿
+
+    alert("Information saved!");﻿
+
+});﻿
+
+// LOAD SAVED DATA﻿
+
+function loadInformation() {﻿
+
+    document.getElementById("studentName").value = profile.name || "";﻿
+    document.getElementById("age").value = profile.age || "";﻿
+    document.getElementById("birthday").value = profile.birthday || "";﻿
+
+    displayProfile();﻿
+
+    document.getElementById("school").value = education.school || "";﻿
+    document.getElementById("schoolYear").value = education.year || "";﻿
+    document.getElementById("quarter").value = education.quarter || "";﻿
+
+    document.getElementById("gradeLevel").value = gradeInfo.level || "";﻿
+    document.getElementById("sectionName").value = gradeInfo.section || "";﻿
+
+    if (gradeInfo.level) {﻿
+        document.getElementById("gradeDisplay").innerHTML =﻿
+            "<b>Grade:</b> " + escapeHTML(gradeInfo.level) +﻿
+            "<br><b>Section:</b> " + escapeHTML(gradeInfo.section);﻿
+    }﻿
+}﻿
+
+// START﻿
+
+renderRecords();﻿
+loadInformation();﻿
+
+</script>﻿
+
+</body>﻿
+</html>
